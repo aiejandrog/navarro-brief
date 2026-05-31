@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Navarro — Financial Recovery Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0a1628;
+    --navy2:  #0f2040;
+    --navy3:  #162d55;
+    --gold:   #d4a017;
+    --gold2:  #f0c040;
+    --white:  #f0f4ff;
+    --grey:   #8899bb;
+    --green:  #22c55e;
+    --red:    #ef4444;
+    --amber:  #f59e0b;
+    --blue:   #3b82f6;
+    --purple: #a855f7;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 0;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 32px 48px 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .brand { display: flex; flex-direction: column; gap: 4px; }
+  .brand-name { font-size: 36px; font-weight: 900; letter-spacing: -1px; color: var(--white); }
+  .brand-name span { color: var(--gold); }
+  .brand-sub { font-size: 12px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--grey); }
+  .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .date-label { font-size: 11px; color: var(--grey); letter-spacing: 2px; text-transform: uppercase; }
+  .date-value { font-size: 22px; font-weight: 700; color: var(--gold2); }
+  .header-tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .mission-tag { display: inline-block; background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; }
+  .status-tag { display: inline-block; background: var(--navy3); color: var(--amber); border: 1px solid rgba(245,158,11,0.5); font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; }
+
+  /* SCORE BAR */
+  .score-bar {
+    background: var(--navy3);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid rgba(212,160,23,0.15);
+    flex-wrap: wrap;
+  }
+  .sb-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .sb-bureaus { display: flex; gap: 20px; }
+  .sb-score { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .sb-score-num { font-size: 28px; font-weight: 900; color: var(--amber); line-height: 1; }
+  .sb-score-num.good { color: #22c55e; }
+  .sb-score-bureau { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+  .sb-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+  .sb-track { flex: 1; min-width: 200px; }
+  .sb-track-label { font-size: 10px; color: var(--grey); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .sb-track-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: visible; position: relative; margin-top: 2px; }
+  .sb-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--amber), var(--green)); border-radius: 4px; width: 72%; }
+  .sb-tick { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--gold2); border-radius: 1px; left: 72%; }
+  .sb-targets { display: flex; justify-content: space-between; font-size: 9px; color: var(--grey); margin-top: 4px; }
+  .sb-factors { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .sb-factor { font-size: 10px; color: var(--red); background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+
+  /* LAYOUT */
+  .page { max-width: 1140px; margin: 0 auto; padding: 36px 48px 80px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+  /* ALERT BOXES */
+  .alert-critical {
+    background: rgba(239,68,68,0.1);
+    border: 2px solid rgba(239,68,68,0.6);
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 20px;
+  }
+  .alert-critical-label { font-size: 10px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .alert-critical-title { font-size: 18px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .alert-critical-sub { font-size: 13px; color: rgba(240,244,255,0.75); line-height: 1.65; }
+
+  .alert-amber {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.4);
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 20px;
+  }
+  .alert-amber-label { font-size: 10px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .alert-amber-title { font-size: 18px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .alert-amber-sub { font-size: 13px; color: rgba(240,244,255,0.75); line-height: 1.65; }
+
+  /* KPI CARDS */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi {
+    background: var(--navy2);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 12px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .kpi.red-kpi::before { background: linear-gradient(90deg, var(--red), transparent); }
+  .kpi.green-kpi::before { background: linear-gradient(90deg, var(--green), transparent); }
+  .kpi.amber-kpi::before { background: linear-gradient(90deg, var(--amber), transparent); }
+  .kpi.blue-kpi::before { background: linear-gradient(90deg, var(--blue), transparent); }
+  .kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
+  .kpi-value { font-size: 30px; font-weight: 900; color: var(--white); line-height: 1; }
+  .kpi-value.red { color: var(--red); }
+  .kpi-value.green { color: var(--green); }
+  .kpi-value.amber { color: var(--amber); }
+  .kpi-sub { font-size: 11px; color: var(--grey); margin-top: 6px; }
+
+  /* CARDS */
+  .card {
+    background: var(--navy2);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 12px;
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .card.red-card::before { background: linear-gradient(90deg, var(--red), transparent); }
+  .card.green-card::before { background: linear-gradient(90deg, var(--green), transparent); }
+  .card.blue-card::before { background: linear-gradient(90deg, var(--blue), transparent); }
+  .card.amber-card::before { background: linear-gradient(90deg, var(--amber), transparent); }
+  .card.purple-card::before { background: linear-gradient(90deg, var(--purple), transparent); }
+  .card-full { grid-column: 1 / -1; }
+  .card-title { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .card-title.red { color: var(--red); }
+  .card-title.green { color: var(--green); }
+  .card-title.amber { color: var(--amber); }
+  .card-title.blue { color: var(--blue); }
+  .card-title.purple { color: var(--purple); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin: 32px 0 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: rgba(212,160,23,0.2); }
+
+  /* DEBT ITEM */
+  .debt-name { font-size: 16px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+  .debt-type { font-size: 10px; color: var(--grey); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .debt-balance { font-size: 28px; font-weight: 900; color: var(--red); margin-bottom: 4px; }
+  .debt-balance.amber { color: var(--amber); }
+  .debt-balance.blue { color: var(--blue); }
+  .debt-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .debt-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .debt-row-label { color: var(--grey); }
+  .debt-row-value { color: var(--white); font-weight: 600; }
+  .debt-row-value.red { color: var(--red); }
+  .debt-row-value.green { color: var(--green); }
+  .debt-row-value.amber { color: var(--amber); }
+  .debt-util-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin: 10px 0 4px; }
+  .debt-util-fill { height: 100%; border-radius: 3px; }
+  .debt-util-label { font-size: 10px; color: var(--grey); display: flex; justify-content: space-between; }
+
+  /* FLAG BADGE */
+  .flag { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 9px; border-radius: 10px; margin-top: 10px; }
+  .flag-red { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+  .flag-amber { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .flag-green { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .flag-blue { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+
+  /* ACCOUNT CARD */
+  .acct-name { font-size: 15px; font-weight: 800; color: var(--white); margin-bottom: 2px; }
+  .acct-bank { font-size: 10px; color: var(--grey); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .acct-balance { font-size: 32px; font-weight: 900; color: var(--green); }
+  .acct-balance.low { color: var(--amber); }
+  .acct-balance.empty { color: var(--grey); }
+
+  /* BILL ROW */
+  .bill-list { display: flex; flex-direction: column; gap: 8px; }
+  .bill-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
+  .bill-row:hover { background: rgba(255,255,255,0.05); }
+  .bill-name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .bill-cat { font-size: 10px; color: var(--grey); }
+  .bill-amount { font-size: 14px; font-weight: 800; color: var(--white); }
+  .bill-total-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(212,160,23,0.08); border-radius: 8px; border: 1px solid rgba(212,160,23,0.2); margin-top: 4px; }
+  .bill-total-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .bill-total-amount { font-size: 18px; font-weight: 900; color: var(--gold2); }
+
+  /* PAYOFF TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .timeline-item { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+  .timeline-date { font-size: 12px; font-weight: 700; color: var(--gold2); min-width: 70px; }
+  .timeline-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .timeline-bar { height: 100%; border-radius: 3px; }
+  .timeline-label { font-size: 12px; color: var(--white); font-weight: 600; min-width: 160px; text-align: right; }
+
+  /* ACTION LIST */
+  .action-list { display: flex; flex-direction: column; gap: 10px; }
+  .action-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid var(--gold); }
+  .action-item.urgent { border-left-color: var(--red); }
+  .action-item.save { border-left-color: var(--green); }
+  .action-item.info { border-left-color: var(--blue); }
+  .action-num { font-size: 18px; font-weight: 900; color: var(--gold); line-height: 1; min-width: 28px; }
+  .action-num.red { color: var(--red); }
+  .action-num.green { color: var(--green); }
+  .action-num.blue { color: var(--blue); }
+  .action-body { flex: 1; }
+  .action-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+  .action-desc { font-size: 12px; color: rgba(240,244,255,0.65); line-height: 1.5; }
+  .action-saving { font-size: 13px; font-weight: 800; color: var(--green); margin-top: 4px; }
+
+  /* SCORE PATH */
+  .score-path { display: flex; flex-direction: column; gap: 8px; }
+  .score-step { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+  .score-step-label { font-size: 13px; color: var(--white); }
+  .score-step-delta { font-size: 14px; font-weight: 800; color: var(--green); }
+  .score-step-note { font-size: 11px; color: var(--grey); margin-top: 2px; }
+
+  /* INCOME CARD */
+  .income-source { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .income-source:last-child { border-bottom: none; }
+  .income-name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .income-note { font-size: 10px; color: var(--grey); }
+  .income-type { font-size: 11px; font-weight: 700; color: var(--blue); background: rgba(59,130,246,0.1); padding: 2px 8px; border-radius: 10px; }
+
+  .big-number { font-size: 42px; font-weight: 900; line-height: 1; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 10px; }
+  .tag-red { background: rgba(239,68,68,0.15); color: var(--red); }
+  .tag-green { background: rgba(34,197,94,0.1); color: var(--green); }
+  .tag-amber { background: rgba(245,158,11,0.12); color: var(--amber); }
+
+  @media (max-width: 900px) {
+    .header { padding: 24px; flex-direction: column; gap: 16px; }
+    .page { padding: 24px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .score-bar { padding: 14px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand">
+    <div class="brand-name">Maria <span>Navarro</span></div>
+    <div class="brand-sub">Financial Recovery Brief — Full Audit</div>
+  </div>
+  <div class="header-right">
+    <div class="date-label">Report Date</div>
+    <div class="date-value">May 31, 2026</div>
+    <div class="header-tags">
+      <span class="mission-tag">3-Bureau Pull</span>
+      <span class="status-tag">Recovery Mode</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="score-bar">
+  <div class="sb-label">Credit Scores</div>
+  <div class="sb-bureaus">
+    <div class="sb-score">
+      <div class="sb-score-num amber">688</div>
+      <div class="sb-score-bureau">TransUnion</div>
+    </div>
+    <div class="sb-score">
+      <div class="sb-score-num amber">689</div>
+      <div class="sb-score-bureau">Experian</div>
+    </div>
+    <div class="sb-score">
+      <div class="sb-score-num amber">671</div>
+      <div class="sb-score-bureau">Equifax</div>
+    </div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-track">
+    <div class="sb-track-label"><span style="color:var(--white);font-weight:700;">688 avg</span><span>Target: 720+</span></div>
+    <div class="sb-track-bar">
+      <div class="sb-fill"></div>
+      <div class="sb-tick"></div>
+    </div>
+    <div class="sb-targets"><span>300</span><span>580 Fair</span><span>670 Good</span><span>740 Very Good</span><span>850</span></div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-factors">
+    <div class="sb-factor">Bankruptcy on file</div>
+    <div class="sb-factor">High revolving utilization</div>
+    <div class="sb-factor">Short credit history</div>
+    <div class="sb-factor">Accounts too recent</div>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page">
+
+  <!-- CRITICAL ALERT: Hidden debt -->
+  <div class="alert-critical">
+    <div class="alert-critical-label">Credit Report Revealed — Not in App Data</div>
+    <div class="alert-critical-title">2 Undisclosed Accounts Found: Cherry Technologies $5,667 + Ally Card $1,337</div>
+    <div class="alert-critical-sub">
+      The credit report pulled from IdentityIQ shows two open accounts that were <strong>NOT</strong> in the debt data provided.
+      Cherry Technologies (dental/aesthetic financing) has <strong>$5,667 remaining at $367/month</strong>, opened February 2026.
+      Ally Credit Card has <strong>$1,337</strong> at $59/month minimum, opened April 2025.
+      Real total debt is <strong>$14,077</strong> — not $7,073. This doubles the picture.
+    </div>
+  </div>
+
+  <!-- AVAIL ALERT -->
+  <div class="alert-amber">
+    <div class="alert-amber-label">Cash-Flow Risk Flag</div>
+    <div class="alert-amber-title">$2,500 Avail Cash Advance Detected (May 22, 2026)</div>
+    <div class="alert-amber-sub">
+      A $2,500 debit from <strong>Avail</strong> hit the Wells Fargo ••0943 account on May 22. Avail is a payday-style cash advance app.
+      This is a short-term high-cost borrow against a low-balance account that runs $805/month in fixed bills on ~$232 available.
+      If not repaid immediately, Avail charges fees that can reach 200%+ APR equivalent. Determine repayment status immediately.
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-grid">
+    <div class="kpi red-kpi">
+      <div class="kpi-label">Total Debt (All Accounts)</div>
+      <div class="kpi-value red">$14,077</div>
+      <div class="kpi-sub">6 active accounts + 1 public record</div>
+    </div>
+    <div class="kpi green-kpi">
+      <div class="kpi-label">Total Liquid Cash</div>
+      <div class="kpi-value green">$5,536</div>
+      <div class="kpi-sub">NFCU $5,299 + WF $232 + Savings $5</div>
+    </div>
+    <div class="kpi red-kpi">
+      <div class="kpi-label">Net Worth</div>
+      <div class="kpi-value red">−$8,541</div>
+      <div class="kpi-sub">Debt exceeds liquid assets by $8,541</div>
+    </div>
+    <div class="kpi amber-kpi">
+      <div class="kpi-label">Monthly Obligations</div>
+      <div class="kpi-value amber">$1,950</div>
+      <div class="kpi-sub">Debt service $1,144 + Bills $806</div>
+    </div>
+  </div>
+
+  <!-- DEBT SECTION -->
+  <div class="section-title">Active Debt — 6 Open Accounts</div>
+
+  <div class="grid-3">
+
+    <!-- Cherry Tech — LARGEST, unknown to user -->
+    <div class="card purple-card">
+      <div class="card-title purple">Discovered via Credit Report</div>
+      <div class="debt-name">Cherry Technologies</div>
+      <div class="debt-type">Installment — Medical/Aesthetic Financing</div>
+      <div class="debt-balance">$5,667.00</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Monthly Payment</span><span class="debt-row-value amber">$367/mo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Term</span><span class="debt-row-value">24 months</span></div>
+        <div class="debt-row"><span class="debt-row-label">Opened</span><span class="debt-row-value">Feb 16, 2026</span></div>
+        <div class="debt-row"><span class="debt-row-label">Est. Payoff</span><span class="debt-row-value">~Feb 2028</span></div>
+        <div class="debt-row"><span class="debt-row-label">Status</span><span class="debt-row-value green">Open — Current</span></div>
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value amber">Confirm (likely 0% promo)</span></div>
+      </div>
+      <span class="flag flag-red">Not in app data</span>
+    </div>
+
+    <!-- Mission Lane -->
+    <div class="card red-card">
+      <div class="card-title red">Highest APR — Autopay OFF</div>
+      <div class="debt-name">Mission Lane Visa</div>
+      <div class="debt-type">Revolving Credit Card — ••2779</div>
+      <div class="debt-balance">$2,916.00</div>
+      <div class="debt-util-bar">
+        <div class="debt-util-fill" style="width:72.9%; background: var(--red);"></div>
+      </div>
+      <div class="debt-util-label"><span>Utilization: 72.9%</span><span>Limit: $4,000</span></div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value red">29.24% variable</span></div>
+        <div class="debt-row"><span class="debt-row-label">Monthly Interest</span><span class="debt-row-value red">~$71–$80</span></div>
+        <div class="debt-row"><span class="debt-row-label">Protection Fee</span><span class="debt-row-value red">$49–$52/mo — CANCEL</span></div>
+        <div class="debt-row"><span class="debt-row-label">Total Monthly Bleed</span><span class="debt-row-value red">~$130+/mo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Last Payment</span><span class="debt-row-value">$300 — May 28</span></div>
+        <div class="debt-row"><span class="debt-row-label">Next Statement</span><span class="debt-row-value">June 4, 2026</span></div>
+        <div class="debt-row"><span class="debt-row-label">Autopay</span><span class="debt-row-value red">OFF — Risk!</span></div>
+      </div>
+      <span class="flag flag-red">Enable autopay now</span>
+      <span class="flag flag-amber">Cancel protection fee</span>
+    </div>
+
+    <!-- Affirm Loan 1 -->
+    <div class="card blue-card">
+      <div class="card-title blue">Autopay Active — Payoff Dec 2026</div>
+      <div class="debt-name">Affirm — Loan 1</div>
+      <div class="debt-type">Installment — Coconut Grove Cosmetics (MC27)</div>
+      <div class="debt-balance blue">$2,284.58</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Monthly Autopay</span><span class="debt-row-value">$327.16</span></div>
+        <div class="debt-row"><span class="debt-row-label">Payments Left</span><span class="debt-row-value">7</span></div>
+        <div class="debt-row"><span class="debt-row-label">Payoff Date</span><span class="debt-row-value green">Dec 24, 2026</span></div>
+        <div class="debt-row"><span class="debt-row-label">Opened</span><span class="debt-row-value">Sep 24, 2025</span></div>
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value blue">Confirm — likely 0%</span></div>
+        <div class="debt-row"><span class="debt-row-label">Source: NFCU ••3708</span><span class="debt-row-value green">Autopay ON</span></div>
+      </div>
+      <span class="flag flag-green">Self-liquidating by Dec 2026</span>
+    </div>
+
+    <!-- Cherry Tech Note + Ally Card -->
+    <div class="card purple-card">
+      <div class="card-title purple">Discovered via Credit Report</div>
+      <div class="debt-name">Ally Credit Card</div>
+      <div class="debt-type">Revolving — Account ••9321</div>
+      <div class="debt-balance" style="color:var(--purple);">$1,337.00</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Min. Monthly Payment</span><span class="debt-row-value">$59/mo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Opened</span><span class="debt-row-value">Apr 22, 2025</span></div>
+        <div class="debt-row"><span class="debt-row-label">Status</span><span class="debt-row-value green">Open — Current</span></div>
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value amber">Confirm — likely 25-30%</span></div>
+        <div class="debt-row"><span class="debt-row-label">Limit</span><span class="debt-row-value">Confirm in app</span></div>
+      </div>
+      <span class="flag flag-red">Not in app data</span>
+      <span class="flag flag-amber">Verify APR & limit</span>
+    </div>
+
+    <!-- Affirm Loan 2 -->
+    <div class="card blue-card">
+      <div class="card-title blue">Autopay Active — Payoff Mar 2027</div>
+      <div class="debt-name">Affirm — Loan 2</div>
+      <div class="debt-type">Installment — Coconut Grove Cosmetics (PIBH)</div>
+      <div class="debt-balance blue">$1,035.21</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Monthly Autopay</span><span class="debt-row-value">$201.99</span></div>
+        <div class="debt-row"><span class="debt-row-label">Payments Left</span><span class="debt-row-value">7</span></div>
+        <div class="debt-row"><span class="debt-row-label">Payoff Date</span><span class="debt-row-value green">Mar 22, 2027</span></div>
+        <div class="debt-row"><span class="debt-row-label">Opened</span><span class="debt-row-value">Sep 22, 2025</span></div>
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value blue">Confirm — likely 0%</span></div>
+        <div class="debt-row"><span class="debt-row-label">Processing May 27/30</span><span class="debt-row-value amber">$100 + $200 pending</span></div>
+      </div>
+      <span class="flag flag-green">Self-liquidating by Mar 2027</span>
+    </div>
+
+    <!-- Ollo -->
+    <div class="card amber-card">
+      <div class="card-title amber">Autopay Active — Rewards Available</div>
+      <div class="debt-name">Ollo Everyday Rewards</div>
+      <div class="debt-type">Revolving Credit Card — ••7961 (Merrick Bank)</div>
+      <div class="debt-balance amber">$837.81</div>
+      <div class="debt-util-bar">
+        <div class="debt-util-fill" style="width:23.3%; background: var(--amber);"></div>
+      </div>
+      <div class="debt-util-label"><span>Utilization: 23.3%</span><span>Limit: $3,600</span></div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">APR</span><span class="debt-row-value red">29.24% variable</span></div>
+        <div class="debt-row"><span class="debt-row-label">Monthly Interest</span><span class="debt-row-value amber">~$20/mo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Min Payment</span><span class="debt-row-value">$59</span></div>
+        <div class="debt-row"><span class="debt-row-label">Due Date</span><span class="debt-row-value">June 14, 2026</span></div>
+        <div class="debt-row"><span class="debt-row-label">Autopay</span><span class="debt-row-value green">Active</span></div>
+        <div class="debt-row"><span class="debt-row-label">Rewards Balance</span><span class="debt-row-value green">$63.72 — Redeem!</span></div>
+        <div class="debt-row"><span class="debt-row-label">Note</span><span class="debt-row-value amber">New card — not activated</span></div>
+      </div>
+      <span class="flag flag-green">Apply $63.72 rewards → $774.09 balance</span>
+    </div>
+
+  </div>
+
+  <!-- ACCOUNTS SECTION -->
+  <div class="section-title">Bank Accounts — Liquid Position</div>
+
+  <div class="grid-3">
+    <div class="card green-card">
+      <div class="card-title green">Primary Liquid Account</div>
+      <div class="acct-name">NFCU EveryDay Checking</div>
+      <div class="acct-bank">Navy Federal Credit Union — ••8117</div>
+      <div class="acct-balance">$5,299</div>
+      <div class="debt-rows" style="margin-top:14px;">
+        <div class="debt-row"><span class="debt-row-label">Income from</span><span class="debt-row-value blue">Maria Elena Enterprises + ASB National</span></div>
+        <div class="debt-row"><span class="debt-row-label">Primary use</span><span class="debt-row-value">Ollo payments ($1,000 this month)</span></div>
+        <div class="debt-row"><span class="debt-row-label">Connection</span><span class="debt-row-value green">Healthy — Synced May 31</span></div>
+      </div>
+    </div>
+
+    <div class="card amber-card">
+      <div class="card-title amber">Bill-Pay Account — Cash Flow Risk</div>
+      <div class="acct-name">Wells Fargo Clear Access</div>
+      <div class="acct-bank">Wells Fargo — ••0943</div>
+      <div class="acct-balance low">$232</div>
+      <div class="debt-rows" style="margin-top:14px;">
+        <div class="debt-row"><span class="debt-row-label">Fixed bills/mo</span><span class="debt-row-value red">~$806/mo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Coverage ratio</span><span class="debt-row-value red">Only 28 days covered</span></div>
+        <div class="debt-row"><span class="debt-row-label">Avail debit</span><span class="debt-row-value red">$2,500 — May 22 (payday loan)</span></div>
+        <div class="debt-row"><span class="debt-row-label">WF service fee</span><span class="debt-row-value amber">$5/mo — check if waivable</span></div>
+      </div>
+      <span class="flag flag-red">Depends entirely on Zelle inflows</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Membership Minimum Only</div>
+      <div class="acct-name">NFCU Share Savings</div>
+      <div class="acct-bank">Navy Federal Credit Union — ••8349</div>
+      <div class="acct-balance empty">$5</div>
+      <div class="debt-rows" style="margin-top:14px;">
+        <div class="debt-row"><span class="debt-row-label">Purpose</span><span class="debt-row-value">Membership minimum</span></div>
+        <div class="debt-row"><span class="debt-row-label">Activity</span><span class="debt-row-value grey">0 transactions in May</span></div>
+        <div class="debt-row"><span class="debt-row-label">Emergency Fund</span><span class="debt-row-value red">$0 — None</span></div>
+      </div>
+      <span class="flag flag-amber">Goal: Build to 1-month expenses ($1,950)</span>
+    </div>
+  </div>
+
+  <!-- INCOME & BILLS SPLIT -->
+  <div class="section-title">Cash Flow — Monthly Obligations</div>
+
+  <div class="grid-2">
+
+    <!-- Bills -->
+    <div class="card amber-card">
+      <div class="card-title amber">Fixed Monthly Bills (Wells Fargo ••0943)</div>
+      <div class="bill-list">
+        <div class="bill-row">
+          <div><div class="bill-name">GEICO Car Insurance</div><div class="bill-cat">Insurance</div></div>
+          <div class="bill-amount">$247.60</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Florida Power & Light</div><div class="bill-cat">Utilities</div></div>
+          <div class="bill-amount">$216.84</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">AT&T</div><div class="bill-cat">Phone</div></div>
+          <div class="bill-amount">$188.61</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Afterpay</div><div class="bill-cat">BNPL Subscription</div></div>
+          <div class="bill-amount">$82.59</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Comcast / Xfinity</div><div class="bill-cat">Internet</div></div>
+          <div class="bill-amount">$50.00</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Amazon Prime</div><div class="bill-cat">Subscription</div></div>
+          <div class="bill-amount">$15.16</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Wells Fargo Service Fee</div><div class="bill-cat">Bank fee</div></div>
+          <div class="bill-amount">$5.00</div>
+        </div>
+        <div class="bill-total-row">
+          <div class="bill-total-label">Total Fixed Bills</div>
+          <div class="bill-total-amount">$805.80/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Debt service -->
+    <div class="card red-card">
+      <div class="card-title red">Monthly Debt Service</div>
+      <div class="bill-list">
+        <div class="bill-row">
+          <div><div class="bill-name">Cherry Technologies</div><div class="bill-cat">Installment — autopay assumed</div></div>
+          <div class="bill-amount">$367.00</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Affirm Loan 1 (MC27)</div><div class="bill-cat">Installment — autopay active</div></div>
+          <div class="bill-amount">$327.16</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Mission Lane ••2779</div><div class="bill-cat">Interest $80 + Protection fee $50</div></div>
+          <div class="bill-amount">$130.00</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Affirm Loan 2 (PIBH)</div><div class="bill-cat">Installment — autopay active</div></div>
+          <div class="bill-amount">$201.99</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Ollo ••7961</div><div class="bill-cat">Minimum — autopay active</div></div>
+          <div class="bill-amount">$59.00</div>
+        </div>
+        <div class="bill-row">
+          <div><div class="bill-name">Ally Card ••9321</div><div class="bill-cat">Minimum — autopay unknown</div></div>
+          <div class="bill-amount">$59.00</div>
+        </div>
+        <div class="bill-total-row">
+          <div class="bill-total-label">Total Debt Service</div>
+          <div class="bill-total-amount">$1,144.15/mo</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PAYOFF TIMELINE -->
+  <div class="section-title">Debt Payoff Timeline</div>
+
+  <div class="card card-full">
+    <div class="card-title">Projected Payoff Dates (at current payment levels)</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Dec 2026</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:45%; background:var(--blue);"></div></div>
+        <div class="timeline-label" style="color:var(--blue);">Affirm Loan 1 → $0</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">~Jun 2027</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:60%; background:var(--amber);"></div></div>
+        <div class="timeline-label" style="color:var(--amber);">Ollo ($837 at $100/mo) → $0</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">~Jul 2027</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:62%; background:var(--amber);"></div></div>
+        <div class="timeline-label" style="color:var(--amber);">Ally Card ($1,337 at $200/mo) → $0</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2027</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:70%; background:var(--blue);"></div></div>
+        <div class="timeline-label" style="color:var(--blue);">Affirm Loan 2 → $0</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">~Oct 2027</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:80%; background:var(--red);"></div></div>
+        <div class="timeline-label" style="color:var(--red);">Mission Lane ($2,916 at $300/mo) → $0</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">~Feb 2028</div>
+        <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:95%; background:var(--purple);"></div></div>
+        <div class="timeline-label" style="color:var(--purple);">Cherry Tech ($5,667 at $367/mo) → $0</div>
+      </div>
+    </div>
+    <div style="margin-top:16px; padding:12px 16px; background:rgba(34,197,94,0.08); border-radius:8px; border:1px solid rgba(34,197,94,0.2);">
+      <span style="font-size:12px; color:var(--green); font-weight:700;">If Affirm payments are freed up in Dec 2026 ($327) and Mar 2027 ($202), redirect them to Mission Lane → payoff moves to ~Jul 2027, saving ~3 months and ~$300 in interest.</span>
+    </div>
+  </div>
+
+  <!-- CREDIT SCORE IMPROVEMENT -->
+  <div class="section-title">Credit Score Improvement Roadmap</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Score Levers — What Moves the Number</div>
+      <div class="score-path">
+        <div class="score-step">
+          <div>
+            <div class="score-step-label">Lower Mission Lane utilization to 30%</div>
+            <div class="score-step-note">Pay to $1,200 (currently 72.9% → 30%) — biggest single lever</div>
+          </div>
+          <div class="score-step-delta">+25–40 pts</div>
+        </div>
+        <div class="score-step">
+          <div>
+            <div class="score-step-label">Enable Mission Lane autopay</div>
+            <div class="score-step-note">Zero missed payment risk, protects current "0 delinquent" status</div>
+          </div>
+          <div class="score-step-delta">+5–10 pts</div>
+        </div>
+        <div class="score-step">
+          <div>
+            <div class="score-step-label">Affirm accounts self-liquidate (Dec 2026)</div>
+            <div class="score-step-note">Paid installment loans with clean history boost score</div>
+          </div>
+          <div class="score-step-delta">+10–20 pts</div>
+        </div>
+        <div class="score-step">
+          <div>
+            <div class="score-step-label">Time in file (accounts aging)</div>
+            <div class="score-step-note">Kikoff credit builders + Ally Card (2025) add history naturally</div>
+          </div>
+          <div class="score-step-delta">+5–15 pts</div>
+        </div>
+        <div class="score-step">
+          <div>
+            <div class="score-step-label">Bankruptcy — limited options</div>
+            <div class="score-step-note">On file 7–10 years from filing. Can dispute if inaccurate. Impact fades over time.</div>
+          </div>
+          <div class="score-step-delta" style="color:var(--red);">Fixed</div>
+        </div>
+      </div>
+      <div style="margin-top:16px; padding:12px 16px; background:rgba(34,197,94,0.08); border-radius:8px; border:1px solid rgba(34,197,94,0.2);">
+        <div style="font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--green); margin-bottom:4px;">6–12 Month Target</div>
+        <div style="font-size:22px; font-weight:900; color:var(--green);">720+ across all bureaus</div>
+        <div style="font-size:12px; color:var(--grey); margin-top:2px;">Primary driver: Mission Lane utilization reduction</div>
+      </div>
+    </div>
+
+    <!-- Public Record -->
+    <div class="card red-card">
+      <div class="card-title red">Public Record on File — 1 Bankruptcy</div>
+      <div style="padding:16px; background:rgba(239,68,68,0.07); border-radius:8px; margin-bottom:14px;">
+        <div style="font-size:13px; font-weight:700; color:var(--white); margin-bottom:6px;">What it says on the report</div>
+        <div style="font-size:12px; color:rgba(240,244,255,0.7); line-height:1.6;">
+          TransUnion lists <strong>1 Public Record</strong> — confirmed as a bankruptcy.
+          It appears on all 3 bureaus. This is the #1 score suppressor — carries enormous weight with lenders
+          and will keep scores artificially depressed regardless of payment behavior until it ages off.
+        </div>
+      </div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Impact on Score</span><span class="debt-row-value red">Major — 100+ pts potential suppression</span></div>
+        <div class="debt-row"><span class="debt-row-label">Duration on File</span><span class="debt-row-value amber">7 yrs (Ch. 13) or 10 yrs (Ch. 7)</span></div>
+        <div class="debt-row"><span class="debt-row-label">Action Available</span><span class="debt-row-value">Dispute if inaccurate; otherwise wait</span></div>
+        <div class="debt-row"><span class="debt-row-label">FHA Loan Impact</span><span class="debt-row-value red">2-yr wait from discharge (Ch. 13) or 4-yr (Ch. 7)</span></div>
+      </div>
+      <div style="margin-top:12px; padding:10px 14px; background:rgba(245,158,11,0.08); border-radius:8px; border:1px solid rgba(245,158,11,0.2);">
+        <div style="font-size:12px; color:var(--amber);">Action needed: Confirm filing date and chapter type. Calculate discharge date. This determines FHA eligibility window for any future home purchase.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION ITEMS -->
+  <div class="section-title">Priority Action Items</div>
+
+  <div class="action-list">
+    <div class="action-item urgent">
+      <div class="action-num red">1</div>
+      <div class="action-body">
+        <div class="action-title">Enable Mission Lane Autopay — TODAY</div>
+        <div class="action-desc">Autopay is currently OFF on the $2,916 balance at 29.24% APR. One missed payment triggers a late fee + penalty interest. Zero excuse for this to be off. Log in to missionlane.com and enable autopay for at least the minimum payment.</div>
+      </div>
+    </div>
+    <div class="action-item urgent">
+      <div class="action-num red">2</div>
+      <div class="action-body">
+        <div class="action-title">Cancel Mission Lane Credit Protection — $600/year wasted</div>
+        <div class="action-desc">The "Credit Protection" fee is $49–$52/month — approximately $600/year for a service that pays a minimum payment if you lose your job. Call Mission Lane at (855) 790-8860 and cancel it. That money goes straight to principal instead.</div>
+        <div class="action-saving">Saves ~$600/year → apply to balance</div>
+      </div>
+    </div>
+    <div class="action-item urgent">
+      <div class="action-num red">3</div>
+      <div class="action-body">
+        <div class="action-title">Resolve Avail $2,500 Cash Advance — May 22</div>
+        <div class="action-desc">A $2,500 Avail debit hit Wells Fargo ••0943 on May 22. Avail is a payday-style cash advance at very high effective APR. Determine the repayment schedule and whether fees are accruing. If not already repaid, this is priority.</div>
+      </div>
+    </div>
+    <div class="action-item urgent">
+      <div class="action-num red">4</div>
+      <div class="action-body">
+        <div class="action-title">Log into Cherry Technologies and Ally Card — Confirm APR</div>
+        <div class="action-desc">Both accounts were found via credit report — they were NOT in the app data provided. Cherry Technologies (CherryPay) has $5,667 at $367/mo. Ally Card has $1,337 at $59/mo minimum. Confirm whether either carries interest (Cherry may be 0% promo). If Cherry has deferred interest, confirm promo end date urgently.</div>
+      </div>
+    </div>
+    <div class="action-item save">
+      <div class="action-num green">5</div>
+      <div class="action-body">
+        <div class="action-title">Redeem Ollo Rewards $63.72 — Apply to Balance</div>
+        <div class="action-desc">Ollo shows $63.72 in cash back rewards sitting unused. Log into Ollo and redeem as a statement credit. Balance drops from $837.81 to $774.09 with zero out-of-pocket.</div>
+        <div class="action-saving">Instant $63.72 debt reduction</div>
+      </div>
+    </div>
+    <div class="action-item save">
+      <div class="action-num green">6</div>
+      <div class="action-body">
+        <div class="action-title">Activate Ollo New Card</div>
+        <div class="action-desc">Ollo notes the new card was shipped but is "Not Activated." The old card is locked. Activate the new card to ensure uninterrupted access. Autopay is active so the account should be fine, but the card should be usable.</div>
+      </div>
+    </div>
+    <div class="action-item save">
+      <div class="action-num green">7</div>
+      <div class="action-body">
+        <div class="action-title">Check Wells Fargo Service Fee Waiver</div>
+        <div class="action-desc">Wells Fargo Clear Access Banking charges $5/month. Confirm whether this is waivable by maintaining a minimum balance or setting up direct deposit. If not waivable, consider switching bills to the NFCU account to eliminate this fee.</div>
+        <div class="action-saving">Saves $60/year</div>
+      </div>
+    </div>
+    <div class="action-item info">
+      <div class="action-num blue">8</div>
+      <div class="action-body">
+        <div class="action-title">Confirm Bankruptcy Filing Date and Chapter Type</div>
+        <div class="action-desc">The credit report shows 1 public record (bankruptcy). To calculate FHA loan eligibility and score improvement timeline, need: (1) filing date, (2) chapter (7 or 13), (3) discharge date. Chapter 13 requires 2-year wait from discharge for FHA; Chapter 7 requires 4-year wait. This matters for any future real estate plans.</div>
+      </div>
+    </div>
+    <div class="action-item info">
+      <div class="action-num blue">9</div>
+      <div class="action-body">
+        <div class="action-title">Redirect Affirm Payments After Payoff (Dec 2026 and Mar 2027)</div>
+        <div class="action-desc">When Affirm Loan 1 pays off in Dec 2026, redirect the freed $327.16/month to Mission Lane to accelerate payoff. When Affirm Loan 2 pays off in Mar 2027, redirect $201.99 to Mission Lane as well. Combined attack could clear Mission Lane by Jul 2027 instead of Oct 2027.</div>
+        <div class="action-saving">Saves ~$300 in interest + 3 months early payoff</div>
+      </div>
+    </div>
+    <div class="action-item info">
+      <div class="action-num blue">10</div>
+      <div class="action-body">
+        <div class="action-title">Build Emergency Fund in NFCU Share Savings</div>
+        <div class="action-desc">Current savings balance: $5. Target 1 month of expenses ($1,950) before aggressively paying extra on any debt. Without a cushion, any disruption to the Zelle income from Maria Elena Enterprises or ASB National Corp will trigger a cascade of missed payments. Even $50/month redirected to savings builds this over time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDIT FILE SUMMARY -->
+  <div class="section-title">Full Credit File Summary — TransUnion Report</div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Total Accounts</div>
+      <div class="kpi-value">29</div>
+      <div class="kpi-sub">TU | 19 EXP | 21 EQF</div>
+    </div>
+    <div class="kpi green-kpi">
+      <div class="kpi-label">Open Accounts</div>
+      <div class="kpi-value green">9</div>
+      <div class="kpi-sub">0 delinquent — clean</div>
+    </div>
+    <div class="kpi red-kpi">
+      <div class="kpi-label">Derogatory Marks</div>
+      <div class="kpi-value red">5</div>
+      <div class="kpi-sub">Including bankruptcy public record</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Inquiries (2 yrs)</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-sub">TU | 2 EXP | 1 EQF — Low</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:20px;">
+    <div class="card">
+      <div class="card-title">Open Credit Lines (Positive)</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">Kikoff</span><span class="debt-row-value green">Credit builder — positive</span></div>
+        <div class="debt-row"><span class="debt-row-label">KikoffTelco</span><span class="debt-row-value green">Credit builder — positive</span></div>
+        <div class="debt-row"><span class="debt-row-label">KikoffPower</span><span class="debt-row-value green">Credit builder — positive</span></div>
+        <div class="debt-row"><span class="debt-row-label">SYNCB/QVC</span><span class="debt-row-value green">$0 balance — helping utilization</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Notable Closed Accounts</div>
+      <div class="debt-rows">
+        <div class="debt-row"><span class="debt-row-label">JPMCB Auto Finance</span><span class="debt-row-value">Closed — paid off</span></div>
+        <div class="debt-row"><span class="debt-row-label">SE Toyota Finance (SETF/WOFC)</span><span class="debt-row-value">Closed</span></div>
+        <div class="debt-row"><span class="debt-row-label">Capital One</span><span class="debt-row-value">Closed</span></div>
+        <div class="debt-row"><span class="debt-row-label">Home Depot/CBNA</span><span class="debt-row-value">Closed</span></div>
+        <div class="debt-row"><span class="debt-row-label">LendingUSA</span><span class="debt-row-value">Closed</span></div>
+        <div class="debt-row"><span class="debt-row-label">American First Finance (x3)</span><span class="debt-row-value amber">Derogatory — review</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Income Pattern (Visible)</div>
+      <div class="income-source">
+        <div>
+          <div class="income-name">Maria Elena Enterprises LLC</div>
+          <div class="income-note">Multiple Zelle deposits — NFCU + WF</div>
+        </div>
+        <div class="income-type">Business</div>
+      </div>
+      <div class="income-source">
+        <div>
+          <div class="income-name">ASB National Corp</div>
+          <div class="income-note">Zelle deposits — WF ••0943</div>
+        </div>
+        <div class="income-type">Business</div>
+      </div>
+      <div class="income-source">
+        <div>
+          <div class="income-name">Current Month Spend</div>
+          <div class="income-note">Per Rocket Money tracking</div>
+        </div>
+        <div style="font-size:14px; font-weight:800; color:var(--amber);">$4,494</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="margin-top:48px; padding:20px; text-align:center; border-top:1px solid rgba(212,160,23,0.1);">
+    <div style="font-size:10px; color:var(--grey); letter-spacing:2px; text-transform:uppercase;">
+      Maria Navarro — Financial Recovery Brief · May 31, 2026 · Source: IdentityIQ 3-Bureau + Rocket Money + Affirm App + Mission Lane + Ollo
+    </div>
+    <div style="font-size:10px; color:rgba(136,153,187,0.5); margin-top:4px;">
+      Total debt $14,077.60 · Liquid $5,536 · Net worth −$8,541 · Scores TU 688 / EXP 689 / EQF 671
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
