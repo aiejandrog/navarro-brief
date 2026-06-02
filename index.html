@@ -210,8 +210,8 @@
     <div class="brand-sub">Informe Financiero Completo — Auditoría 2026</div>
   </div>
   <div class="header-right">
-    <div class="date-label">Fecha del Informe</div>
-    <div class="date-value">31 de mayo de 2026</div>
+    <div class="date-label">Actualizado</div>
+    <div class="date-value" id="current-date"></div>
     <div class="header-tags">
       <span class="mission-tag">3 Burós de Crédito</span>
       <span class="status-tag">En Recuperación</span>
@@ -269,15 +269,15 @@
     </div>
   </div>
 
-  <!-- ALERTA AVAIL -->
+  <!-- NOTA RENTA -->
   <div class="alert-amber">
-    <div class="alert-amber-label">Riesgo de Dinero — Revisar Urgente</div>
-    <div class="alert-amber-title">Se Detectó un Préstamo Rápido de $2,500 de "Avail" el 22 de mayo</div>
+    <div class="alert-amber-label">Gasto Identificado — Mayo 22</div>
+    <div class="alert-amber-title">$2,500 Avail — Pago de Renta (22 de mayo de 2026)</div>
     <div class="alert-amber-sub">
-      El 22 de mayo salió un retiro de <strong>$2,500 de Avail</strong> de la cuenta de Wells Fargo ••0943.
-      Avail es una aplicación de préstamos rápidos con intereses muy altos — similar a un préstamo de nómina.
-      Esa cuenta solo tiene $232 y tiene gastos fijos de $806 por mes. Si no se paga pronto,
-      los cargos de Avail pueden llegar al equivalente de 200% de interés anual. Hay que averiguar el estado de ese préstamo de inmediato.
+      El 22 de mayo salieron <strong>$2,500 de la cuenta Wells Fargo ••0943</strong> identificados como pago de renta a través de Avail.
+      Este es un gasto legítimo de vivienda — <strong>no es un préstamo ni una deuda nueva</strong>.
+      Sin embargo, como la cuenta normalmente tiene poco saldo ($232), la renta depende de que entren los Zelle de
+      Maria Elena Enterprises y ASB National a tiempo. Si esos depósitos se atrasan, el pago de renta podría quedar sin fondos.
     </div>
   </div>
 
@@ -298,10 +298,10 @@
       <div class="kpi-value red">−$7,703</div>
       <div class="kpi-sub">Mejoró $838 — sigue bajando</div>
     </div>
-    <div class="kpi green-kpi">
-      <div class="kpi-label">Liberado Este Mes</div>
-      <div class="kpi-value green">+$109</div>
-      <div class="kpi-sub">$59 Ollo + $50 cuota cancelada → a Mission Lane</div>
+    <div class="kpi amber-kpi">
+      <div class="kpi-label">Gastos Totales al Mes</div>
+      <div class="kpi-value amber">$4,341</div>
+      <div class="kpi-sub">Renta $2,500 + Deudas $1,035 + Gastos $806</div>
     </div>
   </div>
 
@@ -551,7 +551,7 @@
       <div class="debt-rows" style="margin-top:14px;">
         <div class="debt-row"><span class="debt-row-label">Gastos fijos al mes</span><span class="debt-row-value red">~$806 al mes</span></div>
         <div class="debt-row"><span class="debt-row-label">Con $232, solo alcanza</span><span class="debt-row-value red">~8 días de gastos</span></div>
-        <div class="debt-row"><span class="debt-row-label">Préstamo Avail</span><span class="debt-row-value red">$2,500 — 22 de mayo</span></div>
+        <div class="debt-row"><span class="debt-row-label">Renta (Avail)</span><span class="debt-row-value amber">$2,500 — gasto de vivienda mensual</span></div>
         <div class="debt-row"><span class="debt-row-label">Cargo mensual del banco</span><span class="debt-row-value amber">$5/mes — verificar si se puede quitar</span></div>
       </div>
       <span class="flag flag-red">Depende completamente de los Zelle que entran</span>
@@ -580,6 +580,10 @@
     <div class="card amber-card">
       <div class="card-title amber">Gastos Fijos Mensuales (Wells Fargo ••0943)</div>
       <div class="bill-list">
+        <div class="bill-row" style="border-color:rgba(245,158,11,0.3);">
+          <div><div class="bill-name">Renta (Avail)</div><div class="bill-cat">Vivienda — gasto más grande</div></div>
+          <div class="bill-amount" style="color:var(--amber);">$2,500.00</div>
+        </div>
         <div class="bill-row">
           <div><div class="bill-name">GEICO — Seguro del Carro</div><div class="bill-cat">Seguro</div></div>
           <div class="bill-amount">$247.60</div>
@@ -610,7 +614,7 @@
         </div>
         <div class="bill-total-row">
           <div class="bill-total-label">Total Gastos Fijos</div>
-          <div class="bill-total-amount">$805.80 al mes</div>
+          <div class="bill-total-amount">$3,305.80 al mes</div>
         </div>
       </div>
     </div>
@@ -783,11 +787,11 @@
         <div class="action-saving">Ahorro confirmado: $600 al año</div>
       </div>
     </div>
-    <div class="action-item urgent">
-      <div class="action-num red">3</div>
+    <div class="action-item info">
+      <div class="action-num blue">3</div>
       <div class="action-body">
-        <div class="action-title">Aclarar el préstamo de Avail de $2,500 — 22 de mayo</div>
-        <div class="action-desc">El 22 de mayo salió $2,500 de Wells Fargo ••0943 para "Avail". Avail es como un préstamo de nómina con intereses altísimos. Hay que saber si ya está pagado o si está acumulando cargos. Si no está resuelto, es urgente.</div>
+        <div class="action-title">Renta de $2,500 — Asegurarse de Que Siempre Haya Fondos</div>
+        <div class="action-desc">La renta sale de Wells Fargo ••0943 cada mes. Esa cuenta normalmente tiene poco dinero y depende de los Zelle de Maria Elena Enterprises y ASB National para cubrir la renta. Si esos depósitos se atrasan aunque sea unos días, la renta puede quedar sin pagar. Recomendación: guardar $2,500 de colchón en esa cuenta antes del vencimiento de la renta cada mes.</div>
       </div>
     </div>
     <div class="action-item urgent">
@@ -913,5 +917,11 @@
   </div>
 
 </div>
+<script>
+  // Fecha automática en español
+  const hoy = new Date();
+  const opciones = { day: 'numeric', month: 'long', year: 'numeric' };
+  document.getElementById('current-date').textContent = hoy.toLocaleDateString('es-ES', opciones);
+</script>
 </body>
 </html>
